@@ -1928,16 +1928,256 @@
       padding: 14px;
     }
 
-    /* Toasts */
+    /* Toasts (bottom-end = left side in RTL, safely clear of sidebar & hosting badges) */
     #toast-root {
       position: fixed;
       bottom: 24px;
-      inset-inline-start: 24px;
+      inset-inline-end: 24px;
       z-index: 100;
       display: grid;
       gap: 8px;
       pointer-events: none;
       max-width: min(380px, calc(100vw - 32px));
+    }
+
+    /* Motivating XP Topbar Pill (Student) */
+    .topbar-xp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #fbf4e4, #f4e4bd);
+      border: 1px solid rgba(180, 125, 30, 0.35);
+      color: #6f4c10;
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .topbar-xp-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(180, 125, 30, 0.22); }
+    .topbar-xp-pill.xp-pulse { animation: xpPillPop 0.65s cubic-bezier(0.2, 1.4, 0.4, 1); }
+    [data-theme="night"] .topbar-xp-pill {
+      background: linear-gradient(135deg, rgba(216,180,99,0.22), rgba(180,125,30,0.18));
+      color: var(--gold);
+      border-color: rgba(216,180,99,0.45);
+    }
+    @keyframes xpPillPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16); box-shadow: 0 0 0 8px rgba(216, 180, 99, 0.28); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 180, 99, 0); }
+    }
+
+    /* Motivating XP Celebration Card (Top-Center, zero overlap!) */
+    #xp-celebration-root {
+      position: fixed;
+      top: calc(var(--topbar-h) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: min(440px, calc(100vw - 24px));
+      pointer-events: none;
+      display: grid;
+      gap: 10px;
+    }
+    .xp-card {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #064e3b 0%, #073f34 60%, #0a342a 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(216, 180, 99, 0.58);
+      box-shadow: 0 18px 46px rgba(5, 36, 27, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      padding: 16px 18px 14px;
+      display: grid;
+      gap: 12px;
+      animation: xpCardIn 0.42s cubic-bezier(0.16, 1.25, 0.3, 1);
+    }
+    .xp-card.level-up {
+      border-color: #f0cf7b;
+      box-shadow: 0 22px 54px rgba(5, 36, 27, 0.4), 0 0 26px rgba(216, 180, 99, 0.38);
+    }
+    .xp-card.leaving {
+      animation: xpCardOut 0.32s ease-in forwards;
+    }
+    @keyframes xpCardIn {
+      from { opacity: 0; transform: translateY(-22px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes xpCardOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-16px) scale(0.95); }
+    }
+    .xp-card-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+    .xp-medal {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f3d684 0%, #d8b463 55%, #b58324 100%);
+      color: #193122;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(216, 180, 99, 0.35);
+      animation: xpMedalPop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+    .xp-medal::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 20px;
+      border: 2px solid rgba(216, 180, 99, 0.7);
+      animation: xpRingBurst 0.9s ease-out forwards;
+    }
+    @keyframes xpMedalPop {
+      0% { transform: scale(0.4) rotate(-18deg); }
+      65% { transform: scale(1.1) rotate(5deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    @keyframes xpRingBurst {
+      0% { opacity: 0.9; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+    .xp-info { min-width: 0; flex: 1; }
+    .xp-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f0d796;
+      margin-bottom: 2px;
+    }
+    .xp-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      border-radius: 99px;
+      background: #f0cf7b;
+      color: #173021;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .xp-headline {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .xp-reason {
+      font-size: 0.82rem;
+      color: #cbe2d4;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    .xp-amount-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 13px;
+      background: rgba(216, 180, 99, 0.16);
+      border: 1px solid rgba(216, 180, 99, 0.45);
+      flex-shrink: 0;
+      min-width: 66px;
+    }
+    .xp-amount-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #f4d682;
+      line-height: 1.1;
+      direction: ltr;
+    }
+    .xp-amount-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #d6e9dd;
+      letter-spacing: 0.04em;
+    }
+    .xp-close {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #b7d2c1;
+      z-index: 3;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .xp-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .xp-progress-block {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: grid;
+      gap: 6px;
+    }
+    .xp-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: #d7e9de;
+      font-weight: 600;
+    }
+    .xp-progress-meta strong { color: #f4d682; }
+    .xp-bar-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #c2d2a8 0%, #f0cf7b 100%);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(240, 207, 123, 0.45);
+    }
+    .xp-timer-bar {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: rgba(216, 180, 99, 0.65);
+      transform-origin: right center;
+      animation: xpTimerShrink 4.6s linear forwards;
+    }
+    @keyframes xpTimerShrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .xp-spark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 1;
+      animation: xpSparkFly 0.95s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+    @keyframes xpSparkFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.8) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(var(--rot)); }
     }
     .toast {
       pointer-events: auto;
@@ -2003,7 +2243,9 @@
       .menu-btn { display: grid; }
       .bottom-nav { display: grid; }
       .view-container { padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px) + 28px); overflow-x: hidden; }
-      #toast-root { bottom: calc(var(--bottomnav-h) + 18px); inset-inline-start: 16px; }
+      #toast-root { bottom: calc(var(--bottomnav-h) + 18px); inset-inline-end: 16px; }
+      .topbar-xp-pill .xp-pill-label { display: none; }
+      .topbar-xp-pill { padding: 0 9px; height: 34px; font-size: 0.78rem; }
       .welcome-hero { grid-template-columns: 1fr; padding: 20px; }
       .hero-stats-box { justify-content: space-around; }
       .demo-mode-chip .chip-text { display: none; }
@@ -2090,7 +2332,7 @@
     }
 
     @media print {
-      .sidebar, .topbar, .bottom-nav, .no-print, #toast-root { display: none !important; }
+      .sidebar, .topbar, .bottom-nav, .no-print, #toast-root, #xp-celebration-root { display: none !important; }
       .app-shell { display: block; }
       .view-container { max-width: 100%; padding: 0; }
       .card { box-shadow: none; break-inside: avoid; }
@@ -2102,6 +2344,7 @@
   <div id="app-root" class="hidden"></div>
   <div id="modal-root"></div>
   <div id="notif-root"></div>
+  <div id="xp-celebration-root" aria-live="polite" aria-atomic="true"></div>
   <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
 
   <script>
@@ -2798,12 +3041,141 @@
       });
       if (state.notifications.length > 25) state.notifications.pop();
     }
+    function playXPChime(levelUp = false) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const notes = levelUp ? [523, 659, 784, 1046] : [587, 880];
+        notes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          const t = ctx.currentTime + idx * (levelUp ? 0.09 : 0.08);
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.06, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function showXPCelebration(amount, reason, oldXP, newXP, oldLvl, newLvl) {
+      const root = document.getElementById('xp-celebration-root');
+      if (!root) return;
+      const isLevelUp = newLvl.level > oldLvl.level;
+      const oldPct = Math.max(0, Math.min(100, Math.round(((oldXP - newLvl.prev) / (newLvl.next - newLvl.prev)) * 100)));
+      const newPct = Math.max(0, Math.min(100, Math.round(((newXP - newLvl.prev) / (newLvl.next - newLvl.prev)) * 100)));
+      const remain = Math.max(0, newLvl.next - newXP);
+      const praises = [
+        `أحسنت يا ${state.student.firstName}!`,
+        `إنجاز رائع يا ${state.student.firstName}!`,
+        'خطوة مميزة للأمام!',
+        'عمل متقن، واصل التقدّم!'
+      ];
+      const headline = isLevelUp
+        ? `ترقية إلى المستوى ${newLvl.level}: ${newLvl.title}!`
+        : praises[Math.floor(Math.random() * praises.length)];
+
+      // Keep max 1 active reward card so the screen stays calm & uncluttered
+      root.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = `xp-card ${isLevelUp ? 'level-up' : ''}`;
+      card.setAttribute('role', 'status');
+
+      // Subtle emerald & gold spark burst
+      const sparkColors = ['#f4d682', '#c2d2a8', '#d8b463', '#ffffff', '#6ee7b7'];
+      let sparksHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2 + (Math.random() * 0.35);
+        const dist = 48 + Math.random() * 72;
+        const dx = Math.round(Math.cos(ang) * dist) + 'px';
+        const dy = Math.round(Math.sin(ang) * dist * 0.65) + 'px';
+        const rot = Math.round((Math.random() - 0.5) * 320) + 'deg';
+        sparksHTML += `<span class="xp-spark" style="top:38px;inset-inline-start:40px;background:${sparkColors[i % sparkColors.length]};--dx:${dx};--dy:${dy};--rot:${rot}"></span>`;
+      }
+
+      card.innerHTML = `
+        ${sparksHTML}
+        <button type="button" class="xp-close" aria-label="إغلاق" onclick="this.closest('.xp-card').remove()">${ICONS.close(15)}</button>
+        <div class="xp-card-top">
+          <div class="xp-medal">${isLevelUp ? ICONS.trophy(28) : ICONS.star(28)}</div>
+          <div class="xp-info">
+            <div class="xp-kicker">
+              ${isLevelUp ? '<span class="xp-level-pill">LEVEL UP</span>' : '<span>مكافأة تعلّم</span>'}
+              <span>· المستوى ${newLvl.level}</span>
+            </div>
+            <div class="xp-headline">${esc(headline)}</div>
+            <div class="xp-reason">${esc(reason)}</div>
+          </div>
+          <div class="xp-amount-badge">
+            <span class="xp-amount-num tabular">+0</span>
+            <span class="xp-amount-label">XP</span>
+          </div>
+        </div>
+        <div class="xp-progress-block">
+          <div class="xp-progress-meta">
+            <span>رصيدك الآن: <strong class="tabular">${newXP} XP</strong></span>
+            <span class="tabular">${remain > 0 ? `متبقٍ ${remain} XP للمستوى ${newLvl.level + 1}` : 'أعلى مستوى!'}</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" style="width:${oldPct}%"></div>
+          </div>
+        </div>
+        <div class="xp-timer-bar"></div>
+      `;
+      root.appendChild(card);
+
+      // Animate XP count-up & progress bar fill
+      const numEl = card.querySelector('.xp-amount-num');
+      const fillEl = card.querySelector('.xp-bar-fill');
+      const startTs = performance.now();
+      const dur = 580;
+      function stepCount(now) {
+        const t = Math.min(1, (now - startTs) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = Math.round(amount * eased);
+        if (numEl) numEl.textContent = `+${cur}`;
+        if (t < 1) requestAnimationFrame(stepCount);
+      }
+      requestAnimationFrame(stepCount);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (fillEl) fillEl.style.width = `${newPct}%`;
+      }));
+
+      // Pulse topbar XP pill after renderApp() completes
+      setTimeout(() => {
+        const pill = document.getElementById('topbar-xp-pill');
+        if (pill) {
+          pill.classList.remove('xp-pulse');
+          void pill.offsetWidth;
+          pill.classList.add('xp-pulse');
+        }
+      }, 60);
+
+      playXPChime(isLevelUp);
+
+      const dismiss = () => {
+        if (!card.parentNode || card.classList.contains('leaving')) return;
+        card.classList.add('leaving');
+        setTimeout(() => card.remove(), 340);
+      };
+      setTimeout(dismiss, 4600);
+    }
+
     function awardXP(amount, reason) {
+      const oldXP = state.student.xp;
+      const oldLvl = getLevelInfo(oldXP);
       state.student.xp += amount;
+      const newXP = state.student.xp;
+      const newLvl = getLevelInfo(newXP);
       state.student.weeklyMinutesDone = Math.min(state.student.weeklyGoalMinutes + 60, state.student.weeklyMinutesDone + 10);
       const rosterEntry = state.classRoster.find(s => s.id === state.student.id);
       if (rosterEntry) rosterEntry.xp = state.student.xp;
-      toast(`+${amount} نقطة خبرة — ${reason}`, 'success');
+      showXPCelebration(amount, reason, oldXP, newXP, oldLvl, newLvl);
     }
 
     function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
@@ -3379,6 +3751,7 @@
                 </div>
               </div>
               <div class="topbar-actions">
+                ${role === 'student' ? `<button id="topbar-xp-pill" class="topbar-xp-pill tabular" onclick="navigate('progress')" title="عرض إنجازاتك ومستواك الحالي"><span>★</span><span>${state.student.xp}</span><span class="xp-pill-label">XP</span></button>` : ''}
                 <button class="icon-btn" onclick="toggleTheme()" title="${state.meta.theme === 'night' ? 'الوضع النهاري' : 'الوضع المريح للقراءة'}" aria-label="تبديل السمة">
                   ${state.meta.theme === 'night' ? ICONS.sun(19) : ICONS.moon(19)}
                 </button>
