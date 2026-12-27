@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>مُختبر العجلات والبكرات | لعبة مدار التعليمية 2D</title>
+  <meta name="author" content="أ. قصي اللوح — منصة مَدار التعليمية" />
+  <meta name="license" content="Creative Commons Attribution 4.0 International (CC BY 4.0)" />
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #16715b;
+      --primary-hover: #115c4a;
+      --primary-soft: #e7f2ee;
+      --forest-950: #053228;
+      --forest-900: #064e3b;
+      --forest-800: #073f34;
+      --nav-gradient: linear-gradient(165deg, #064e3b 0%, #073f34 62%, #08382f 100%);
+      --gold: #d8b463;
+      --gold-ink: #8a611c;
+      --gold-soft: #fbf4e4;
+      --sage: #c2d2a8;
+      --bg: #f6f7f2;
+      --surface: #ffffff;
+      --surface-subtle: #fafbf8;
+      --border: #dfe6e2;
+      --border-strong: #c7d4cd;
+      --ink: #1e2d28;
+      --ink-heading: #173628;
+      --muted: #566579;
+      --success: #157347;
+      --success-soft: #e8f5ee;
+      --warning: #b4690e;
+      --warning-soft: #fef4e6;
+      --danger: #b42318;
+      --danger-soft: #feeceb;
+      --font: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 16px rgba(15, 45, 35, 0.06);
+      --shadow-md: 0 12px 34px rgba(15, 45, 35, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    button, a { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(22, 113, 91, 0.35); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--nav-gradient);
+      color: #fff;
+      padding: 10px clamp(12px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 18px rgba(5, 50, 40, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: #fff;
+    }
+    .emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(216, 180, 99, 0.45);
+    }
+    .emblem img { width: 82%; height: 82%; object-fit: contain; mix-blend-mode: multiply; }
+    .brand-title { font-weight: 800; font-size: 1.02rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.74rem; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .stars-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(216, 180, 99, 0.2);
+      border: 1px solid rgba(216, 180, 99, 0.45);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.16s ease;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Main Container */
+    .shell {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px clamp(12px, 3vw, 24px) 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Stage Selector Tabs */
+    .stage-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stage-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 45, 35, 0.04);
+      transition: all 0.18s ease;
+    }
+    .stage-tab:hover { border-color: var(--primary); }
+    .stage-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(22, 113, 91, 0.14);
+    }
+    .stage-tab-meta { min-width: 0; }
+    .stage-num { font-size: 0.72rem; font-weight: 800; color: var(--primary); }
+    .stage-name { font-size: 0.92rem; font-weight: 800; color: var(--ink-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-stars { font-size: 0.85rem; letter-spacing: -1px; color: #c9d2ce; flex-shrink: 0; }
+    .stage-stars .lit { color: #d59a1e; }
+
+    /* Game Stage Card */
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 960 / 500;
+      max-height: 410px;
+      background: #e9f2ee;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+    canvas#game-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hint Ribbon inside Game Card */
+    .teacher-tip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--gold-soft);
+      border-top: 1px solid rgba(180, 125, 30, 0.2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-heading);
+    }
+    .tip-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--forest-900);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .tip-text { flex: 1; min-width: 0; line-height: 1.5; }
+    .tip-text strong { color: var(--gold-ink); }
+
+    /* Interactive Control Deck */
+    .control-deck {
+      padding: 14px 16px 16px;
+      background: var(--surface-subtle);
+      display: grid;
+      gap: 12px;
+    }
+    .deck-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .choice-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .choice-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      width: 100%;
+      margin-bottom: 2px;
+    }
+    .choice-btn {
+      flex: 1 1 135px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: right;
+      transition: all 0.16s ease;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(22, 113, 91, 0.18);
+    }
+    .choice-btn strong { font-size: 0.88rem; color: var(--ink-heading); }
+    .choice-btn span { font-size: 0.74rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(22, 113, 91, 0.22); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-gold { background: var(--gold); color: #1f3324; box-shadow: 0 4px 12px rgba(216, 180, 99, 0.28); }
+    .btn-gold:hover { filter: brightness(0.96); }
+    .btn-secondary { background: var(--surface); color: var(--ink-heading); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-pull {
+      background: linear-gradient(135deg, #d8b463, #c39634);
+      color: #1c2e21;
+      min-width: 210px;
+      min-height: 52px;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(180, 125, 30, 0.28);
+      touch-action: none;
+    }
+    .btn-pull.pulling { transform: scale(0.97); filter: brightness(0.93); }
+    .btn-disabled { opacity: 0.45; pointer-events: none; }
+
+    /* Telemetry Strip */
+    .meters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .meter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    .meter-head strong { color: var(--ink-heading); white-space: nowrap; flex-shrink: 0; }
+    .meter-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meter-track { height: 7px; border-radius: 99px; background: #e9efec; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.2s ease, background 0.2s ease; }
+
+    /* Step Checklist for Stage 2 Assembly */
+    .assembly-steps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .asm-btn {
+      flex: 1 1 150px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .asm-btn.ready { border-style: solid; border-color: var(--gold-ink); background: var(--gold-soft); color: var(--gold-ink); animation: softPulse 1.8s infinite; }
+    .asm-btn.done { border-style: solid; border-color: var(--success); background: var(--success-soft); color: var(--success); animation: none; }
+    @keyframes softPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(216, 180, 99, 0.3); } 50% { box-shadow: 0 0 0 6px rgba(216, 180, 99, 0); } }
+
+    /* Intro / Victory Overlay Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 34, 25, 0.62);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      padding: 28px 24px;
+      text-align: center;
+      display: grid;
+      gap: 14px;
+    }
+    .modal-emblem {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 2px solid rgba(22, 113, 91, 0.2);
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+    .modal-emblem img { width: 78%; height: 78%; object-fit: contain; mix-blend-mode: multiply; }
+    .modal h1, .modal h2 { margin: 0; color: var(--ink-heading); font-size: 1.55rem; line-height: 1.3; }
+    .modal p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
+    .modal-stars { font-size: 2.3rem; letter-spacing: 6px; color: #d6deda; }
+    .modal-stars .lit { color: #e0a319; text-shadow: 0 4px 12px rgba(224, 163, 25, 0.35); }
+    .fact-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(22, 113, 91, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--ink-heading);
+      line-height: 1.65;
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Responsive Mobile Polish */
+    @media (max-width: 720px) {
+      .stage-bar { grid-template-columns: 1fr; gap: 6px; }
+      .stage-tab { padding: 9px 12px; }
+      .meters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .meter-box { padding: 7px 8px; }
+      .back-link .back-text { display: none; }
+      .back-link { width: 38px; padding: 0; justify-content: center; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.94rem; }
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .stars-pill { padding: 4px 9px; font-size: 0.8rem; }
+      .canvas-wrap { aspect-ratio: 960 / 500; max-height: none; }
+      .deck-row { flex-direction: column; align-items: stretch; }
+      .choice-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+      .choice-group .choice-label { grid-column: 1 / -1; }
+      .choice-btn { flex: initial; min-width: 0; width: 100%; }
+      .deck-row > .btn { width: 100%; min-width: 0 !important; }
+      .btn-pull { width: 100%; min-width: 0; }
+      .meters { gap: 6px; }
+      .meter-head { font-size: 0.7rem; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="madar.html" title="العودة إلى منصة مدار">
+      <span class="emblem"><img src="data:image/webp;base64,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" alt="شعار مدار" /></span>
+      <div style="min-width:0">
+        <div class="brand-title">مُختبر العجلات والبكرات</div>
+        <div class="brand-sub">لعبة مدار التفاعلية · التكنولوجيا للصف السادس</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <div class="stars-pill tabular" aria-label="مجموع النجوم">
+        <span>★</span><span id="total-stars">0</span><span>/ 9</span>
+      </div>
+      <button class="icon-btn" id="sound-btn" onclick="toggleSound()" title="كتم أو تشغيل الصوت" aria-label="تبديل الصوت">🔊</button>
+      <a class="back-link" href="madar.html" title="العودة إلى الدرس في منصة مدار" aria-label="العودة إلى منصة مدار">
+        <span aria-hidden="true">→</span><span class="back-text">منصة مدار</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="stage-bar" aria-label="مراحل اللعبة">
+      <button class="stage-tab active" data-stage="1" onclick="selectStage(1)">
+        <div class="stage-tab-meta">
+          <div class="stage-num">المرحلة 1 · 3500 ق.م</div>
+          <div class="stage-name">عربة بلاد ما بين النهرين</div>
+        </div>
+        <div class="stage-stars" id="stars-s1">★★★</div>
+      </button>
+      <button class="stage-tab" data-stage="2" onclick="selectStage(2)">
+        <div class="stage-tab-meta">
+          <div class="stage-num">المرحلة 2 · نشاط 1:1:1</div>
+          <div class="stage-name">تحدّي صناعة البكرات</div>
+        </div>
+        <div class="stage-stars" id="stars-s2">★★★</div>
+      </button>
+      <button class="stage-tab" data-stage="3" onclick="selectStage(3)">
+        <div class="stage-tab-meta">
+          <div class="stage-num">المرحلة 3 · التحدّي الأخير</div>
+          <div class="stage-name">الآلة المركّبة</div>
+        </div>
+        <div class="stage-stars" id="stars-s3">★★★</div>
+      </button>
+    </nav>
+
+    <section class="game-card">
+      <div class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <div class="teacher-tip">
+        <span class="tip-avatar">قل</span>
+        <div class="tip-text" id="teacher-tip-text">
+          <strong>أ. قصي اللوح:</strong> جرّب أنواع العجلات المختلفة وشاهد بنفسك كيف تقلّل العجلة الدائرية الاحتكاك وتوصل الحِمل إلى بوابة المدينة!
+        </div>
+      </div>
+
+      <div class="control-deck" id="control-deck"></div>
+    </section>
+    <footer style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 4px 4px;font-size:0.78rem;color:var(--muted);border-top:1px solid var(--border)">
+      <span>إعداد <strong>أ. قصي اللوح — منصة مَدار</strong> · مرخّص بموجب <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="license noopener noreferrer" style="color:var(--primary);font-weight:700;text-decoration:none">رخصة المشاع الإبداعي CC BY 4.0</a></span>
+      <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="license noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none" aria-label="CC BY 4.0">
+        <svg width="62" height="22" viewBox="0 0 88 31" role="img" aria-label="CC BY 4.0" style="display:block">
+          <rect width="88" height="31" rx="5" fill="#064e3b"/>
+          <rect x="2" y="2" width="84" height="27" rx="3.5" fill="none" stroke="#d8b463" stroke-width="1" opacity="0.55"/>
+          <circle cx="17" cy="15.5" r="9" fill="#ffffff"/>
+          <text x="17" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="800" fill="#064e3b">CC</text>
+          <circle cx="38" cy="15.5" r="9" fill="#ffffff"/>
+          <circle cx="38" cy="12" r="2.2" fill="#064e3b"/>
+          <path d="M34.5 22v-5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v5" fill="#064e3b"/>
+          <text x="67" y="14.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="800" fill="#ffffff">BY</text>
+          <text x="67" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="700" fill="#d8b463">4.0</text>
+        </svg>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Start Intro Overlay -->
+  <div class="overlay" id="intro-overlay">
+    <div class="modal">
+      <div class="modal-emblem"><img src="data:image/webp;base64,UklGRlwTAABXRUJQVlA4IFATAAAwSQCdASrAAMAAPikUiEKhoSESe6UcGAKEpu4XNA9Rlf5XWruzflV7NFXfr/4c5PujPKQ8i/W/9v+aH+x+EH+Z9iP5q/zHuB/wv+S/3D+t/kf8zP6j/sf7l7xP59/lP9h7AP5L/Yv+R/cPe+9B3+l9QD/F/4XrC/QA/Xv1af91+1nwXfth+2XwK/z7+9f9P8/+4A/+nEYf3Tti/qf5N/0T098f3nz2m5asRf459ufyn9f/c/8ufi7/X+L/wN/mvUC/C/4v/XvyV/vH7ffOg/04JdsPUF9a/m3+I/qH7c/3n5Qpi+QBwFNAD9H+rF/M/9X/E/l77aPz3++/9P/H/kx9hX8i/pf+x/uv7yf57////b7xvZH+4Psy/sP/+CV4dy8Rj6IQCmHcvEY+iEAph3L166OK0UTb3NQjMIRNIMAETxmmJ8BduLVpixr6vAQh0QiC6INYLD/XOAQVbTKAHMpf6LGUHv+4xPs6h3fiYXzIRaO+60fPZDX6hQLlyGc9EumQVsjdUFIxxSkjJtjvR85LmdJB/TxO5IpMyejmZQRYVYRGJMiuRM579Lz4jmVx/a9bAPrhfRVFvDU8mOXuQGshyhNfWn/7zM02A+uP2VgElq9dKC897mZMECeW/ea9rbtNMIs9/sFTVHaC+A9LekTKupx9/Kv9iFzf8aUHy+fm16oLtHHxUDEof8Gf5DWpG66LoUHjSOXrbRGNybsGF0NLt265z+DzC7YXqKsVtn5JdBpoedpleJqqgfx/h2q/FT4dy8Rj6IQCmHcvEY+iEAph1wAA/v/fDQAAARu69ZxDlJUvfOrglbtNEf5ac51UtZZ5SuvdvWgNE/wjY7I0JOK/wrCRsO2kL0tx8B1hC2AgmLJRIFr7fGK7g4QH24/ybrVvlUWTy+OtMqlonDE56/3ygayz8UJWzjwVoc4oOdtQQtCzfQ77TPsRFqtVwyWw951ckd+sWSDkfCqQv/Y7wy1jzW9ToHZln69h9/ZQGRDl1jqy9l6L5Qr7T8cKJ+n+6jLUaSk/BwaDUJN3ozAwlonWAlrePRxDluuiTYbgaBSKjmDdJ1tTEf/B5jXGhqjJquhZ8KvgiTHuq0b/qrcxO3v1NqLPwoIwMHM0iUJl0FAFyGlRHbIlhxdsSxac7uIHWogSk2AK4apb6znOlnCO3brw5k41/jpJayhG9yyFoXjd6CdqbFBFcpXY9mwzlTdfK/en+lye/Fjkn9OvGf+93CcswZ6RIyUM1kUWRvPvJZgjrvban6HKuOvbD/XTw0UXDyoHn7K6P54mqt/71Y5Y/SOZFkYLK2lrYwXdPHYxdMDUl2w+z5j/CIgdriDZ7B4f/gJPPGUr8JZ1jaV9mzY/N/AR9YkwiAUwqSN1EC8PGdVAK6Jkwa26fjqlFx38DBAmDh0AMvkHL5c969nyO5mDK8joS+h7yM2ziga81NKGQegkZxCxaDhPsf8sZCO49a9oDOKbhPf+CzvUeWL1vCrsgoUhjxD0s/5sp1OSqEiIdY2jq7AYZd458Y0xUZqig5Y1WnsHQPaMwK6uoyE949pFS0jDTsVbREtaZt+iQ2401v/wyzoGvnfEC6TOr7WNcTJXJKEjgy4XJV/8Be+15/qo0p/0TIJvRjcLu7FKUYvp+lSFHC5yptnL8XbtQumQOC6ZxWPtsYS1h63K5lTVsidK2kvzhQ9h950AmM5gu167hpczvqLGN7Gt/hnC8OsWUZ3S9dLd6gerv5cd9z0eKkBreCpvZiLrP6q39gN10Vbo8mS/eaqNf/6m6fzab5eOh17jBhebZ15PFlowlVBuRkTR//rOUK5wAA7972WKf6v74KJcmprgCHvAjmyD7wkcSAUT4vtSMKH6+6HAtkkOsSPQOX1YGjtGXnlL5JPnYKnyNulnkgWP1snUz4xO0HV9WkX2ukSsVlFxSiLX/g8/b9GgjVRdx7X/C/NkqYOGW+qUgLNdG9rGZhdw9veF76HoGROLYuO7Zx0Niv2Lb649t9VMiqirLbvnu1746BfJ5WgDGfeZY+9fBezcRs7NB1oXB95xki3kwXanuctK8dzHCVuZ4nb/qGv29pQIHTwZnGh7J4ITzC5+nMxFVhlejZh6TWmTWpc1vP6aS1Wxjcq7ggsGvG2EVO2aF6C+LZjRw93tpxrQCPMwwHEIe7DVxMSYIlmg/kFAsTmJGaZC4IRxfVRRpwWFlRHV75vkDR/TfWVLrILT9iqeJZbvcf+UuK59oWXwROWfhhT3X97SfyRhy9eEM9veM7tyGhaTMRDX8XKT7EvtBX5sYfyt+Vz0f+tKF7U9MjbV5Y3+uozyQBZBnJ+919jDI0Rgx4jDXJoLxPDmFQoOA9sS3bOEj1ccAhY3UopQTwscFBY6z0zlvHj7ikTzO5Xj+hIEM2ikSkB1ceQF2Gu+uPlfKNY/HDBqADHgXF3dr0sCXoIkDknZvhqqQS5JuPNYkHNgSujJX/Na04cgeaVVEMneWYY8db+iUHf+v750ZunvlIS/aP2t/+AJFydlOA/K9OUFNGvtV1mcNiGomYIc99QK9kWbWBWWsg0ZZ/FiDl9xMgW0dWe9apMpc3JHuGB+ofbY5CxuiLv841OsbRY8J2yJiN4Jr1n54q46UWdErhvV8A8YAHujqGjaDXXQcczwLJSgoRUKMEEEBf1nS8yTclf8G3Y9ae0rHKURxVDXZQBQI3v88GjAVu+wBxJ6OEbTk8ixvXS8PYasy17YTf9cbSQHLiN4fnuqxNILiupNK2hapaoT5qncRCLt96+C4n3zKEBbgmChcTdzCvLpnjDji7/2VQUsHmHxZxrQVY24RZAmCFR0Q/T4RTGbOP3vWW6hr892TgAPYS7suZM6y+Kd1jkRuCZWjJAogH/LHvalQADYDUfEAUwN2dTViqZcz0WGfHqCA+96uCHy55zImWe18bGA0Xm8XWlvEgXTP8pDO/VOfRRcMRwbvyo+Kmyn0mCfOLdfpib5euo8FNcH8d1GlozpMDxjt0TGOhFJw+GmEalkCt+MQv2RUG0EtF9yHuF0cSZSuXR9KjD5CZE0gZFCwlz6jOIfgzJRiGxtqZnRxRi8u4jKg/+AFR9NrDkq3E69Jenh2LA7C/cYPqnvb8H1nEJVd26FjjyEEMgazHS1vcwp8fmlpkzYhGcLUHfNu9pWRTmu8rRDVyf/tB0pXGiMgYFp7lR8NZJImhNgUgK5W3RolmKzdRjOyAniZf4HuIal6fm/gSC4DUKkyqDR1ZgsiIch8LsYzVWyIivafkbRkZ+mz3lzcllUs6g0PNNmGaAUZpiM0vajUUaZTVB23gQII5be18JUg2ViAsQc4qo9S83kRpek7s1/pSAg0awyeUfTa3ccSssZQVN/g+o+8Hs35nZufQTO8COjXNlwVvtjNgEReU4lPAw8IPFD0kdN+wpHvRtW5IghUIAvj14+G/B0udQJilj0JiQDOdRVdrR3/gzUyT4sqYLNHdUZAfJEGm9+F5mCmDLqaABncbVdt346tYAS6MMkPDGajlRsUkSqPCjphTJ+KzdaxXm9JTu80RCwi8zykOshSvWs6GmvC3jbyApWRksLW3YcRaJzKrJjVWWVGKshRLYPYTP+z6vu3O5rJiNnmg7a0n3x48Kwm8kho9qgH3w+x3vB0hPiqp4WXeZIxLXvKo9S1hS0ndr/OSRex9rPubUBMCSIwBc8+98hidMdu3l4+3rFiAXbteRm5hQBHzcWwzyA4zDM9Z/xGf+YeYnbP7ean5BEpwrdiSZKK8i3WNqKnC/iBK4EPHeSwH5n9ixVIxpXm5wzmzbETvr511dUDrIcik/HpGvYuTeOyJOHB8EFne16XbXgVt9Ypej+QKQ6imTEQMfCI3OV47wA1Ul+Q25HZbmmX5d5b9jyJD6XQaMJyQPoFh1wNrUxFyxQp/Axr4o8MWReyX5/W/ykFy43HeR32u6R4tJzP85MUJYrOtj/xvRJDJy+hcEGNZYG+VLJKKlat2dnovs/n6W64EiQ07Zuj+e/dADB+nRnfV/zZVOtj02nMyJHKJs5aeBC7f2b+Bjs4xjjdP0Kc6yIDqlnJOAMKywjT7b1HWcExeGA9iJJEt3/5M0Rmi9e40jc9/y5+aKfbw5up8Xnvt+07TZ765AOJWZ6LemH+nNRXmHkPjKD/L13JlUSTm9+kCrKs5f8GSNlAK1w/lYasXYrLfE+F1txjDRp8iVpLDxOxDLuJhdH3QH4RIrKmQe71TdtG/QJve2K3lKCj0jYSi7B9QfOtYPF9Hj/Sb2h/Nn757UXVFCboIDlMydn7P3sBT4Ne673LtmWUfm71wmzkr3w/YCon2rZawrI0/aeC8GS7jvz28nDaFm7GeTcalHuNnK8UjGr1n8jgfTqCocgN6TE6os4ehAAVHSo7IiDDeOXkMcxI5cwP+dBmL3a+FNP40sw5HK3WGgNPIQfOn11WkoMnvrs3pEpRwEJ1JhY28Io2+/SncTTV+VZ4FLO9oTuN7u4Na3fOOQLJbvlcYSsSDIWsDKEG/ceWi1t4Ru5BMHEPTh+LUP66sLyuw5TBSWHuLBhc4VIc/91PaoIE5f6/Pe2DZSxvow8QFqV5ga8g1KuOFoHrH/Xj70wfdO9NgjS402E2mVyDMG2mYuE9EmoIMA6OE+fpAKS4/BKD01amE4Qo5Ia/FtyIY3KkKywl6yEzIymaOFxtX8RoR8QRAA5jjxm8isbWY6ClgKTifVCy2IFA6ZPmGJSmmpfZZU3K27BD0NrYxRit5xksT+I4mJLeH0mU+kzm03AeYdN5Wgy42/QU0tfddeGuNooF1yR+G0YX8TBJF3BTCBTckEl05O/fL1wj/hIJlUiVVej/yFdFvRdAAdcM3qulf/ogNNoS2kET6BA29sTGkDV4SkrkWKeczBUGxzQRaj8JDn9ywx3rlOKqB8U4GE28tJXH/pR6KdL7xYlROxo0Sms6EKXdpmv/95U/S8+Zyi+2O2BQV5kmwdKbz5qoim79sSlRJMw5GDuCsHIyF5kQzdsOtheddBSMdvVq1lmwTPy0Z+Po/d58OrS6o8TkvQulioEpHmMfC5fBk35NEK5KpQEUB2ZJ+DVUEw8znpvlqTYwVVaFW7//tu2QC0vuEkfkf1djnqLtHbptVugh8T0egY0nlmsxOYAwKyf/mWPBE4PnjxVIQEq/oscmbQwh6D8htn3biFFvCCQd+vcaxgpjWDhFY8TcubCp7MSWAu1z2DR+q3JLth6puCfxPtjZVUc9UijUbQIfQV9K/wYq9tOTtCuO8GxS/w9cD2GzujhUTmK1ZWJAKrg79epNWTlsAT+bJjDtSq765ASTiLTfv7wI5VZLJIAf10kT6A4jTO564+G9KtmGAmkqWJ9V5mrwvb+ACqBuAm9yblIw+KL2KIRltzf3sbx3d80QfaqxhWbtFLiEoXXdi8t8JfWxCWZM4gC0H3a4lx7bo9f/H7usJJUxHCfqmfptOHNtNHbeWEp+4BUpaUgOmlLg5BlC1GskOBJ7SrzrAoU80VWrE9Rk75xm103NFN3EIadNMSEvKiZO6cvcLR8AbGnyffTxxT3RgEbSNYafwWc+rwdScbfIT6VS4xlI6pajHYX5gc59NyU9yrma1fbZahQn5dBme/X2ZE/eg738Gkg3WH8lY72Uw5L+E10SuIcHL1a0MB8OmxQrIDbDa6IEAv1XGLKlqizLxFghfb772xXUd0LxD/iF3rrhTuLwbxGFhfqiz8gmfOoprjNLUjhkyHgwO0UUPmRiHJhUQ+uvSPmAXp9k4qEpINMH633nN3sPxWd3q0RmDMEM9zTuMWb0vpcFQuySq1KALC8IjUgp+U9V6WGP5VWwnHr0rHhavYrk914u+y0SQTygwVev3kuLXhGravWXYDYxRy85KXBsifoNe2gW8Vn4wu5Fgve8QAu172EzZO1nvkiuGT+XJoROvJrTInijj6+5pNSAWall8EqRf8vfVOWnxB3KKXlZmDfHblNPcU8IQT26U8RMjvVArQwCt9WjCkmcvwAO8LyRT1eNI0pRHEVLpdIZCOK7rjRn6RXdDRxYhlBYoZ2iI88AkIlcoqCzpMMGPpaBrrgkKkywjysoTp1MuffFHpc2WTLxGs4JsEYeTnPk+2r4eQtmNwJFC9oz9if5gZIEgO8u0UdoPISn1gjtQtUdI2D/lcFCz9gK5sjBlbi2kcPq6EVGfb+f/Hm0SVwQEWAYiZViuQJPiT6HUMBsGc824nDsng6vD9Tf6RtD0zn1lHbAtDNycFfiyapJQF8mHw3h5T6TCFFYKL5ICA0J75PqX+U8XECeJQQIHv+AbQNExRF64bAhr6rs7Oqrg/MUPWKSui/s73PWyPLgbh530biN6cGTdIGrY5IwPJeMUP6dk98xEN7q0m5mqQt7INrUzdAymGS+HaVwQmKFzLyrhFNjPztm4STJNUnd7VBAHfjuPE9hSW+XUOs44HtNtSRTGK2FOgMidd94elPGitmj7bfcoMPrf+Q8E1WZncB9gpuMnExmo766J7DlEBAXj/mpWzp5rPms7KTbbtckR5QUgI/jDAwxcYFCeBPBtIhEJ/Cz1tQzifv1ThiA8GbLVtXPAmOcXwJLIIfyhAAAAA=" alt="شعار مدار" /></div>
+      <h1>مُختبر العجلات والبكرات</h1>
+      <p>
+        لعبة تفاعلية ثنائية الأبعاد تساعدك على فهم درس <strong>«عالم من عجلات»</strong> و<strong>«نشاط 1:1:1: نصنع بكرة بسيطة»</strong> بالتجربة واللعب المباشر!
+      </p>
+      <div class="fact-box">
+        <strong>3 مراحل ممتعة:</strong><br/>
+        1️⃣ اختبر تطور العجلات في بلاد ما بين النهرين (3500 ق.م)<br/>
+        2️⃣ ركّب نظام البكرتين وارفع العلبة المعدنية بجهد أقل<br/>
+        3️⃣ اجمع العجلة والبكرة معًا لتشغيل الآلة المركّبة!
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="startGame()">ابدأ المغامرة الآن ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage Victory Overlay -->
+  <div class="overlay hidden" id="win-overlay">
+    <div class="modal">
+      <div class="modal-stars" id="win-stars">★★★</div>
+      <h2 id="win-title">أحسنت يا مهندس المستقبل!</h2>
+      <p id="win-desc"></p>
+      <div class="fact-box" id="win-fact"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="replayStage()">أعد المحاولة</button>
+        <button class="btn btn-primary" id="win-next-btn" onclick="nextStage()">المرحلة التالية ←</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       MADAR 2D EDUCATIONAL PHYSICS GAME — «مُختبر العجلات والبكرات»
+       Grade 6 Technology · Unit 1: عالم من عجلات + نشاط 1:1:1 (البكرات)
+       ===================================================================== */
+
+    const SAVE_KEY = 'madar_game_progress_v1';
+    const VIRTUAL_W = 960;
+    const VIRTUAL_H = 500;
+
+    // Persistent progress
+    let progress = { s1: 0, s2: 0, s3: 0, sound: true };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+      if (saved && typeof saved === 'object') progress = { ...progress, ...saved };
+    } catch (e) {}
+    function saveProgress() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); } catch (e) {}
+      updateStarsUI();
+    }
+
+    /* Simple Web Audio Synthesizer (zero external audio files!) */
+    let audioCtx = null;
+    function getCtx() {
+      if (!progress.sound) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.09, type = 'triangle', vol = 0.08, slide = 0) {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), now + dur);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    const SFX = {
+      click: () => playTone(520, 0.055, 'sine', 0.06, 90),
+      snap: () => { playTone(380, 0.06, 'triangle', 0.08, 220); setTimeout(() => playTone(680, 0.07, 'sine', 0.06), 45); },
+      bump: () => playTone(120, 0.09, 'sawtooth', 0.05, -45),
+      ratchet: () => playTone(310 + Math.random() * 80, 0.04, 'square', 0.025, 40),
+      bell: () => { playTone(880, 0.25, 'sine', 0.09); setTimeout(() => playTone(1320, 0.3, 'sine', 0.07), 90); },
+      win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.24, 'triangle', 0.09), i * 95)); },
+      fail: () => { playTone(260, 0.16, 'sawtooth', 0.05, -90); setTimeout(() => playTone(190, 0.2, 'sawtooth', 0.05, -60), 120); }
+    };
+
+    function toggleSound() {
+      progress.sound = !progress.sound;
+      saveProgress();
+      document.getElementById('sound-btn').textContent = progress.sound ? '🔊' : '🔇';
+      if (progress.sound) SFX.click();
+    }
+
+    function updateStarsUI() {
+      document.getElementById('total-stars').textContent = progress.s1 + progress.s2 + progress.s3;
+      ['s1', 's2', 's3'].forEach(k => {
+        const el = document.getElementById('stars-' + k);
+        if (!el) return;
+        const n = progress[k] || 0;
+        el.innerHTML = [1, 2, 3].map(i => `<span class="${i <= n ? 'lit' : ''}">★</span>`).join('');
+      });
+      document.getElementById('sound-btn').textContent = progress.sound ? '🔊' : '🔇';
+    }
+
+    /* Wheel Physics Profiles (directly reflecting the textbook lesson!) */
+    const WHEEL_TYPES = {
+      sled: {
+        id: 'sled',
+        name: 'زلاجة بلا عجلات',
+        desc: 'احتكاك عالٍ جدًا',
+        friction: 92,
+        speed: 145,
+        maxDist: 0.34,
+        stars: 1,
+        bumpAmp: 2,
+        tip: 'الزلاجة تحتك مباشرة بالأرض فيتبدّد الجهد في الاحتكاك! جرّب إضافة عجلات.'
+      },
+      square: {
+        id: 'square',
+        name: 'عجل حجري مربع',
+        desc: 'قفزات واهتزاز',
+        friction: 68,
+        speed: 175,
+        maxDist: 0.56,
+        stars: 1,
+        bumpAmp: 12,
+        tip: 'الزوايا تعيق الدوران السلس وتهزّ العربة! ماذا لو كان العجل دائريًا؟'
+      },
+      stone: {
+        id: 'stone',
+        name: 'عجل حجري دائري',
+        desc: 'بداية بلاد ما بين النهرين',
+        friction: 36,
+        speed: 240,
+        maxDist: 1.0,
+        stars: 2,
+        bumpAmp: 2.5,
+        tip: 'رائع! العجل الحجري الدائري وصل للهدف — اختر الخشبي الخفيف لتحصل على 3 نجوم!'
+      },
+      wood: {
+        id: 'wood',
+        name: 'عجل خشبي بمحور',
+        desc: 'خفيف وسريع جدًا',
+        friction: 14,
+        speed: 350,
+        maxDist: 1.0,
+        stars: 3,
+        bumpAmp: 0.8,
+        tip: 'مذهل! هكذا تطوّرت العجلات من الحجر الثقيل إلى العجل الخشبي الخفيف بمحور سلس.'
+      }
+    };
+
+    /* Pulley Modes (directly recreating Activity 1:1:1!) */
+    const PULLEY_MODES = {
+      0: { id: 0, name: 'رفع مباشر باليد', desc: '0 بكرات · جهد 100%', effortPct: 100, speed: 52, stars: 1, ropeMult: 1 },
+      1: { id: 1, name: 'بكرة واحدة ثابتة', desc: 'تغيير اتجاه السحب · 75%', effortPct: 75, speed: 88, stars: 2, ropeMult: 1 },
+      2: { id: 2, name: 'نظام بكرتين (1:1:1)', desc: 'مجهود النصف! · 50%', effortPct: 50, speed: 138, stars: 3, ropeMult: 2 }
+    };
+
+    /* Game State */
+    const game = {
+      stage: 1,
+      time: 0,
+      particles: [],
+      confetti: [],
+      // Stage 1
+      s1Wheel: 'sled',
+      s1Running: false,
+      s1Done: false,
+      s1Prog: 0, // 0..1
+      s1Vel: 0,
+      s1Rot: 0,
+      s1Shake: 0,
+      s1BumpTimer: 0,
+      // Stage 2
+      s2Asm: { hooks: false, pulleys: false, rope: false },
+      s2Mode: 2,
+      s2Pulling: false,
+      s2Height: 0, // 0 (bottom) .. 1 (top platform)
+      s2PulleyAngle: 0,
+      s2Fatigue: 0,
+      s2RatchetTimer: 0,
+      // Stage 3
+      s3Wheel: 'stone',
+      s3Pulley: 1,
+      s3Phase: 'idle', // idle | cart | bell | lift | win | stuck
+      s3CartProg: 0,
+      s3CartRot: 0,
+      s3LiftProg: 0,
+      s3BellRing: 0
+    };
+
+    /* Canvas Setup (DPR crispness at all screen sizes) */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    /* Particles & Confetti */
+    function spawnDust(x, y, color = '#d6b47c', count = 2, speed = 45) {
+      for (let i = 0; i < count; i++) {
+        game.particles.push({
+          x, y,
+          vx: -Math.random() * speed - 10,
+          vy: -Math.random() * 45 - 8,
+          r: 3 + Math.random() * 4,
+          alpha: 0.9,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          color
+        });
+      }
+    }
+    function spawnConfetti() {
+      const cols = ['#064e3b', '#16715b', '#d8b463', '#c2d2a8', '#e67e22', '#2ecc71'];
+      for (let i = 0; i < 90; i++) {
+        game.confetti.push({
+          x: VIRTUAL_W * 0.5 + (Math.random() - 0.5) * 260,
+          y: 120 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 420,
+          vy: -120 - Math.random() * 240,
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 10,
+          color: cols[i % cols.length],
+          life: 2.2 + Math.random() * 1.4
+        });
+      }
+    }
+
+    /* Stage & Deck Management */
+    function setTip(html) {
+      document.getElementById('teacher-tip-text').innerHTML = `<strong>أ. قصي اللوح:</strong> ${html}`;
+    }
+
+    function selectStage(num) {
+      SFX.click();
+      game.stage = num;
+      game.particles = [];
+      game.confetti = [];
+      document.querySelectorAll('.stage-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.stage) === num));
+      resetStageState(num);
+      renderDeck();
+    }
+
+    function resetStageState(num) {
+      if (num === 1) {
+        game.s1Running = false;
+        game.s1Done = false;
+        game.s1Prog = 0;
+        game.s1Vel = 0;
+        game.s1Rot = 0;
+        game.s1Shake = 0;
+        setTip('اختر نوع العجلة أسفل الشاشة ثم اضغط <b>«انطلق!»</b> لتلاحظ كيف يغيّر شكل العجل من الاحتكاك والسرعة.');
+      } else if (num === 2) {
+        game.s2Pulling = false;
+        game.s2Height = 0;
+        game.s2Fatigue = 0;
+        const assembled = game.s2Asm.hooks && game.s2Asm.pulleys && game.s2Asm.rope;
+        setTip(assembled
+          ? 'النظام جاهز! بدّل بين 0 و1 وبكرتين، ثم <b>اضغط مطوّلًا على زر سحب الحبل</b> لتشعر بالفرق في الجهد.'
+          : 'لننفّذ معًا نشاط <b>(1:1:1)</b>: اضغط على الخطوات الثلاث بالترتيب لتثبيت المشابك والبكرتين والحبل!');
+      } else if (num === 3) {
+        game.s3Phase = 'idle';
+        game.s3CartProg = 0;
+        game.s3CartRot = 0;
+        game.s3LiftProg = 0;
+        game.s3BellRing = 0;
+        setTip('تحدّي <b>«لا تخترع العجل!»</b>: اجمع أفضل نوع عجل مع أفضل نظام بكرات لتعمل الآلة المركّبة بالكامل!');
+      }
+    }
+
+    function startGame() {
+      SFX.click();
+      document.getElementById('intro-overlay').classList.add('hidden');
+      selectStage(1);
+    }
+
+    function openWinModal(stageKey, stars, title, desc, fact, hasNext = true) {
+      SFX.win();
+      spawnConfetti();
+      if (stars > (progress[stageKey] || 0)) {
+        progress[stageKey] = stars;
+        saveProgress();
+      }
+      document.getElementById('win-stars').innerHTML = [1, 2, 3].map(i => `<span class="${i <= stars ? 'lit' : ''}">★</span>`).join('');
+      document.getElementById('win-title').textContent = title;
+      document.getElementById('win-desc').textContent = desc;
+      document.getElementById('win-fact').innerHTML = fact;
+      const nb = document.getElementById('win-next-btn');
+      nb.textContent = hasNext ? 'المرحلة التالية ←' : 'إعادة اللعب من البداية ↺';
+      document.getElementById('win-overlay').classList.remove('hidden');
+    }
+    function replayStage() {
+      SFX.click();
+      document.getElementById('win-overlay').classList.add('hidden');
+      resetStageState(game.stage);
+      renderDeck();
+    }
+    function nextStage() {
+      SFX.click();
+      document.getElementById('win-overlay').classList.add('hidden');
+      selectStage(game.stage < 3 ? game.stage + 1 : 1);
+    }
+
+    /* Stage 1 Actions */
+    function pickS1Wheel(type) {
+      if (game.s1Running) return;
+      SFX.snap();
+      game.s1Wheel = type;
+      game.s1Prog = 0;
+      game.s1Done = false;
+      setTip(WHEEL_TYPES[type].tip);
+      renderDeck();
+    }
+    function runStage1() {
+      if (game.s1Running) return;
+      SFX.click();
+      game.s1Prog = 0;
+      game.s1Vel = 0;
+      game.s1Rot = 0;
+      game.s1Done = false;
+      game.s1Running = true;
+      renderDeck();
+    }
+
+    /* Stage 2 Actions */
+    function doAsmStep(step) {
+      if (step === 'hooks' && !game.s2Asm.hooks) {
+        game.s2Asm.hooks = true; SFX.snap();
+        setTip('ممتاز! ثبّتنا مشبكي الورق على شكل حرف <b>«S»</b> بحافة الطاولة. الآن علّق العجلين (البكرتين).');
+      } else if (step === 'pulleys' && game.s2Asm.hooks && !game.s2Asm.pulleys) {
+        game.s2Asm.pulleys = true; SFX.snap();
+        setTip('أحسنت! تم تعليق البكرتين البلاستيكيتين. الخطوة الأخيرة: مرّر الحبل بطول مترين وعلّق العلبة المعدنية!');
+      } else if (step === 'rope' && game.s2Asm.pulleys && !game.s2Asm.rope) {
+        game.s2Asm.rope = true; SFX.bell();
+        setTip('نظام البكرات جاهز الآن! جرّب <b>0 بكرات</b> ثم <b>بكرتين</b> واسحب الحبل مطوّلًا لمقارنة الجهد المبذول.');
+      }
+      renderDeck();
+    }
+    function pickS2Mode(m) {
+      SFX.snap();
+      game.s2Mode = m;
+      game.s2Height = 0;
+      game.s2Fatigue = 0;
+      const info = PULLEY_MODES[m];
+      if (m === 0) setTip('الرفع المباشر باليد يحتاج <b>100% من الجهد</b> — اضغط مطوّلًا ولاحظ البطء والاهتزاز!');
+      else if (m === 1) setTip('بكرة واحدة تسهّل اتجاه السحب، لكن <b>نظام البكرتين</b> يوفّر نصف الجهد تقريبًا!');
+      else setTip('اختيار ذكي! نظام البكرتين (نشاط <b>1:1:1</b>) يقلّل الجهد إلى النصف تقريبًا — اضغط مطوّلًا وارفع العلبة!');
+      renderDeck();
+    }
+    function setPulling(val) {
+      if (!(game.s2Asm.hooks && game.s2Asm.pulleys && game.s2Asm.rope)) return;
+      game.s2Pulling = val;
+      const btn = document.getElementById('pull-btn');
+      if (btn) btn.classList.toggle('pulling', val);
+    }
+
+    /* Stage 3 Actions */
+    function pickS3Wheel(id) {
+      if (game.s3Phase !== 'idle' && game.s3Phase !== 'stuck') return;
+      SFX.snap();
+      game.s3Wheel = id;
+      game.s3Phase = 'idle';
+      game.s3CartProg = 0;
+      game.s3LiftProg = 0;
+      renderDeck();
+    }
+    function pickS3Pulley(m) {
+      if (game.s3Phase !== 'idle' && game.s3Phase !== 'stuck') return;
+      SFX.snap();
+      game.s3Pulley = m;
+      game.s3Phase = 'idle';
+      game.s3CartProg = 0;
+      game.s3LiftProg = 0;
+      renderDeck();
+    }
+    function runStage3() {
+      if (game.s3Phase === 'cart' || game.s3Phase === 'bell' || game.s3Phase === 'lift') return;
+      SFX.click();
+      game.s3Phase = 'cart';
+      game.s3CartProg = 0;
+      game.s3LiftProg = 0;
+      game.s3CartRot = 0;
+      setTip('بدأت الآلة المركّبة بالعمل! تابع رحلة العربة نحو الجرس الذهبي لتفعيل رافعة البكرات.');
+      renderDeck();
+    }
+
+    /* Keyboard Space support for pulling or launching */
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Space') return;
+      if (!document.getElementById('intro-overlay').classList.contains('hidden')) return;
+      if (!document.getElementById('win-overlay').classList.contains('hidden')) return;
+      e.preventDefault();
+      if (game.stage === 1 && !game.s1Running) runStage1();
+      if (game.stage === 2) setPulling(true);
+      if (game.stage === 3 && game.s3Phase === 'idle') runStage3();
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') setPulling(false);
+    });
+
+    /* Render Bottom Interactive Deck */
+    function renderDeck() {
+      const deck = document.getElementById('control-deck');
+      if (game.stage === 1) {
+        const w = WHEEL_TYPES[game.s1Wheel];
+        const distPct = Math.round(game.s1Prog * 100);
+        deck.innerHTML = `
+          <div class="meters">
+            <div class="meter-box">
+              <div class="meter-head"><span>قوة الاحتكاك</span><strong id="m-fric" class="tabular">${w.friction}%</strong></div>
+              <div class="meter-track"><div id="m-fric-bar" class="meter-fill" style="width:${w.friction}%;background:${w.friction > 55 ? 'var(--danger)' : w.friction > 30 ? 'var(--warning)' : 'var(--success)'}"></div></div>
+            </div>
+            <div class="meter-box">
+              <div class="meter-head"><span>السلاسة والسرعة</span><strong class="tabular">${100 - w.friction}%</strong></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${100 - w.friction}%;background:var(--primary)"></div></div>
+            </div>
+            <div class="meter-box">
+              <div class="meter-head"><span>المسافة المقطوعة</span><strong id="m-dist" class="tabular">${distPct}%</strong></div>
+              <div class="meter-track"><div id="m-dist-bar" class="meter-fill" style="width:${distPct}%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+          <div class="deck-row">
+            <div class="choice-group">
+              <div class="choice-label">اختر نوع العجلة لتجربتها على العربة:</div>
+              ${Object.values(WHEEL_TYPES).map(it => `
+                <button class="choice-btn ${game.s1Wheel === it.id ? 'selected' : ''}" onclick="pickS1Wheel('${it.id}')">
+                  <strong>${it.name}</strong>
+                  <span>${it.desc}</span>
+                </button>
+              `).join('')}
+            </div>
+            <button class="btn btn-primary ${game.s1Running ? 'btn-disabled' : ''}" style="min-width:150px" onclick="runStage1()">
+              ${game.s1Running ? 'جارٍ التحرك...' : 'انطلق! ◀'}
+            </button>
+          </div>
+        `;
+      } else if (game.stage === 2) {
+        const a = game.s2Asm;
+        const ready = a.hooks && a.pulleys && a.rope;
+        const pm = PULLEY_MODES[game.s2Mode];
+        const liftPct = Math.round(game.s2Height * 100);
+        deck.innerHTML = `
+          ${!ready ? `
+            <div class="choice-label">خطوات تركيب نشاط (1:1:1): نصنع بكرة بسيطة</div>
+            <div class="assembly-steps">
+              <button class="asm-btn ${a.hooks ? 'done' : 'ready'}" onclick="doAsmStep('hooks')">
+                ${a.hooks ? '✓' : '1.'} ثبّت مشابك «S» على الطاولة
+              </button>
+              <button class="asm-btn ${a.pulleys ? 'done' : a.hooks ? 'ready' : ''}" ${!a.hooks ? 'disabled' : ''} onclick="doAsmStep('pulleys')">
+                ${a.pulleys ? '✓' : '2.'} علّق البكرتين البلاستيكيتين
+              </button>
+              <button class="asm-btn ${a.rope ? 'done' : a.pulleys ? 'ready' : ''}" ${!a.pulleys ? 'disabled' : ''} onclick="doAsmStep('rope')">
+                ${a.rope ? '✓' : '3.'} مرّر الحبل وعلّق العلبة المعدنية
+              </button>
+            </div>
+          ` : `
+            <div class="meters">
+              <div class="meter-box">
+                <div class="meter-head"><span>الجهد المبذول</span><strong class="tabular">${pm.effortPct}%</strong></div>
+                <div class="meter-track"><div class="meter-fill" style="width:${pm.effortPct}%;background:${pm.effortPct >= 90 ? 'var(--danger)' : pm.effortPct > 60 ? 'var(--warning)' : 'var(--success)'}"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head"><span>ارتفاع العلبة</span><strong id="m-lift" class="tabular">${liftPct}%</strong></div>
+                <div class="meter-track"><div id="m-lift-bar" class="meter-fill" style="width:${liftPct}%;background:var(--primary)"></div></div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-head"><span>طول الحبل المسحوب</span><strong id="m-rope" class="tabular">${(game.s2Height * pm.ropeMult * 0.9).toFixed(1)} م</strong></div>
+                <div class="meter-track"><div id="m-rope-bar" class="meter-fill" style="width:${Math.min(100, game.s2Height * pm.ropeMult * 50)}%;background:var(--gold)"></div></div>
+              </div>
+            </div>
+            <div class="deck-row">
+              <div class="choice-group">
+                ${[0, 1, 2].map(m => `
+                  <button class="choice-btn ${game.s2Mode === m ? 'selected' : ''}" onclick="pickS2Mode(${m})">
+                    <strong>${PULLEY_MODES[m].name}</strong>
+                    <span>${PULLEY_MODES[m].desc}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <button id="pull-btn" class="btn btn-pull"
+                onpointerdown="setPulling(true)" onpointerup="setPulling(false)" onpointerleave="setPulling(false)" onpointercancel="setPulling(false)">
+                ↑ اضغط مطوّلًا لسحب الحبل
+              </button>
+            </div>
+          `}
+        `;
+      } else {
+        const busy = game.s3Phase === 'cart' || game.s3Phase === 'bell' || game.s3Phase === 'lift';
+        deck.innerHTML = `
+          <div class="deck-row">
+            <div class="choice-group">
+              <div class="choice-label">1. اختر عجلات العربة:</div>
+              ${['square', 'stone', 'wood'].map(id => `
+                <button class="choice-btn ${game.s3Wheel === id ? 'selected' : ''}" onclick="pickS3Wheel('${id}')">
+                  <strong>${WHEEL_TYPES[id].name}</strong>
+                  <span>${WHEEL_TYPES[id].desc}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="choice-group">
+              <div class="choice-label">2. اختر نظام رافعة البكرات:</div>
+              ${[0, 1, 2].map(m => `
+                <button class="choice-btn ${game.s3Pulley === m ? 'selected' : ''}" onclick="pickS3Pulley(${m})">
+                  <strong>${m === 0 ? 'بدون بكرة' : m === 1 ? 'بكرة واحدة' : 'نظام بكرتين'}</strong>
+                  <span>جهد ${PULLEY_MODES[m].effortPct}%</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="deck-row" style="justify-content:center">
+            <button class="btn btn-primary ${busy ? 'btn-disabled' : ''}" style="min-width:240px;min-height:50px" onclick="runStage3()">
+              ${busy ? 'الآلة المركّبة تعمل الآن...' : '⚙️ شغّل الآلة المركّبة!'}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /* =====================================================================
+       DRAWING PRIMITIVES (Warm Illustrated Institutional Style)
+       ===================================================================== */
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawWheel(x, y, radius, angle, type) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      if (type === 'square') {
+        const s = radius * 1.65;
+        roundRect(-s / 2, -s / 2, s, s, 5, '#8c8a82', '#4c4b45', 3);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = '#4c4b45';
+        ctx.fill();
+      } else if (type === 'stone') {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        const g = ctx.createRadialGradient(-4, -5, 4, 0, 0, radius);
+        g.addColorStop(0, '#a8a59b');
+        g.addColorStop(1, '#6f6c63');
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#4a4740';
+        ctx.stroke();
+        // Stone texture specks
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        for (let i = 0; i < 6; i++) {
+          const a = i * 1.05;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * radius * 0.58, Math.sin(a) * radius * 0.58, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = '#533b22';
+        ctx.fill();
+        ctx.strokeStyle = '#332211';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else {
+        // Spoked wooden wheel with brass hub
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#b47a43';
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#6f4722';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, radius - 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#e7eef0';
+        ctx.globalAlpha = 0.08;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        // Inner dark cutout
+        ctx.beginPath();
+        ctx.arc(0, 0, radius - 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#e9f0ec';
+        ctx.fill();
+        // Spokes
+        ctx.strokeStyle = '#7e5227';
+        ctx.lineWidth = 4.5;
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * (radius - 6), Math.sin(a) * (radius - 6));
+          ctx.stroke();
+        }
+        // Brass hub
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#d8b463';
+        ctx.fill();
+        ctx.strokeStyle = '#8a611c';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCart(x, groundY, wheelType, rot, shakeY = 0) {
+      const r = wheelType === 'sled' ? 0 : 28;
+      const bodyY = groundY - (wheelType === 'sled' ? 10 : r + 14) + shakeY;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(20, 40, 30, 0.16)';
+      ctx.beginPath();
+      ctx.ellipse(x, groundY + 3, 62, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cargo blocks
+      roundRect(x - 42, bodyY - 56, 40, 34, 5, '#d8b463', '#8a611c', 2.5);
+      roundRect(x + 2, bodyY - 48, 38, 26, 5, '#c2d2a8', '#5c7244', 2.5);
+      // Rope tie
+      ctx.strokeStyle = '#8a611c';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x - 44, bodyY - 38);
+      ctx.lineTo(x + 42, bodyY - 38);
+      ctx.stroke();
+
+      // Cart wooden bed
+      roundRect(x - 58, bodyY - 22, 116, 22, 6, '#9c6b3f', '#573618', 2.5);
+      roundRect(x - 56, bodyY - 28, 112, 8, 3, '#b8834d', '#573618', 2);
+
+      // Push handle on right side (RTL forward moves left!)
+      ctx.strokeStyle = '#6e4520';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 56, bodyY - 12);
+      ctx.lineTo(x + 84, bodyY - 26);
+      ctx.stroke();
+
+      if (wheelType === 'sled') {
+        // Wooden runners
+        roundRect(x - 62, groundY - 12, 124, 12, 6, '#7a502c', '#452b13', 2.5);
+      } else {
+        drawWheel(x - 36, groundY - r, r, rot, wheelType);
+        drawWheel(x + 36, groundY - r, r, rot, wheelType);
+      }
+    }
+
+    function drawPulleyWheel(x, y, radius, angle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#5c7870';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#2f453f';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, radius - 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#8fa89f';
+      ctx.fill();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * (radius - 7), Math.sin(a) * (radius - 7));
+        ctx.strokeStyle = '#38524a';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#d8b463';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSkyAndClouds() {
+      const sky = ctx.createLinearGradient(0, 0, 0, VIRTUAL_H);
+      sky.addColorStop(0, '#dcefE6');
+      sky.addColorStop(0.65, '#f6f5ea');
+      sky.addColorStop(1, '#ede3cc');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      // Soft sun
+      ctx.beginPath();
+      ctx.arc(170, 96, 42, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(216, 180, 99, 0.32)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(170, 96, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#f2d991';
+      ctx.fill();
+
+      // Gentle drifting clouds
+      const off = (game.time * 9) % (VIRTUAL_W + 220);
+      const clouds = [[120, 74, 1], [430, 118, 0.82], [690, 114, 0.9]];
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      clouds.forEach(([cx, cy, sc]) => {
+        const x = ((cx + off) % (VIRTUAL_W + 220)) - 110;
+        ctx.beginPath();
+        ctx.arc(x, cy, 22 * sc, 0, Math.PI * 2);
+        ctx.arc(x + 22 * sc, cy - 8 * sc, 26 * sc, 0, Math.PI * 2);
+        ctx.arc(x + 48 * sc, cy, 20 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    /* =====================================================================
+       STAGE 1 RENDER: Mesopotamia Wheel Evolution (3500 BCE)
+       ===================================================================== */
+    function drawStage1() {
+      drawSkyAndClouds();
+      const groundY = 398;
+
+      // Distant hills
+      ctx.fillStyle = '#c8d6bd';
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.quadraticCurveTo(220, 260, 480, 345);
+      ctx.quadraticCurveTo(730, 240, VIRTUAL_W, 330);
+      ctx.lineTo(VIRTUAL_W, groundY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ancient Mesopotamian gate at LEFT (goal, x=115)
+      roundRect(44, 210, 140, 188, 8, '#d4b483', '#8a611c', 3);
+      roundRect(36, 194, 156, 22, 4, '#c39c64', '#7a5422', 3);
+      // Battlements
+      for (let i = 0; i < 5; i++) {
+        roundRect(42 + i * 32, 178, 18, 18, 3, '#c39c64', '#7a5422', 2);
+      }
+      // Arch doorway
+      ctx.beginPath();
+      ctx.moveTo(82, groundY);
+      ctx.lineTo(82, 315);
+      ctx.arc(114, 315, 32, Math.PI, 0);
+      ctx.lineTo(146, groundY);
+      ctx.closePath();
+      ctx.fillStyle = '#064e3b';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#d8b463';
+      ctx.stroke();
+
+      // Flag on gate
+      roundRect(58, 128, 86, 30, 15, '#064e3b', '#d8b463', 2);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 14px Tajawal';
+      ctx.textAlign = 'center';
+      ctx.fillText('بوابة المدينة', 101, 148);
+
+      // Ground road
+      const gr = ctx.createLinearGradient(0, groundY, 0, VIRTUAL_H);
+      gr.addColorStop(0, '#c7a46c');
+      gr.addColorStop(0.25, '#a8834d');
+      gr.addColorStop(1, '#7c5d32');
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, groundY, VIRTUAL_W, VIRTUAL_H - groundY);
+      ctx.fillStyle = '#e2c998';
+      ctx.fillRect(0, groundY, VIRTUAL_W, 8);
+
+      // Distance signposts
+      for (let i = 0; i < 3; i++) {
+        const px = 270 + i * 210;
+        ctx.fillStyle = '#8a611c';
+        ctx.fillRect(px, groundY - 22, 4, 22);
+        ctx.beginPath();
+        ctx.arc(px + 2, groundY - 24, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#d8b463';
+        ctx.fill();
+      }
+
+      // Badge label top right
+      roundRect(665, 22, 268, 42, 21, 'rgba(6,78,59,0.9)', '#d8b463', 2);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 15px Tajawal';
+      ctx.textAlign = 'center';
+      ctx.fillText('بلاد ما بين النهرين · نحو 3500 ق.م', 799, 49);
+
+      // Cart position (moves right -> left in RTL!)
+      const startX = 815;
+      const endX = 195;
+      const cartX = startX + (endX - startX) * game.s1Prog;
+      const wType = WHEEL_TYPES[game.s1Wheel];
+      const shakeY = game.s1Running ? Math.sin(game.s1Rot * 4) * wType.bumpAmp * 0.55 : 0;
+
+      // Subtle push indicator arrow behind cart
+      if (!game.s1Running && !game.s1Done) {
+        const bob = Math.sin(game.time * 4) * 5;
+        ctx.fillStyle = '#064e3b';
+        ctx.font = 'bold 16px Tajawal';
+        ctx.fillText('← اتجاه الحركة', cartX, 240 + bob);
+      }
+      drawCart(cartX, groundY, game.s1Wheel, -game.s1Rot, shakeY);
+    }
+
+    /* =====================================================================
+       STAGE 2 RENDER: Classroom Table & Activity 1:1:1 Pulley Lab
+       ===================================================================== */
+    function drawStage2() {
+      // Sunlit classroom background
+      const bg = ctx.createLinearGradient(0, 0, 0, VIRTUAL_H);
+      bg.addColorStop(0, '#eef4f1');
+      bg.addColorStop(1, '#e1eae5');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      // Subtle window on left
+      roundRect(54, 46, 200, 175, 14, '#f8fbf9', '#c2d2cc', 4);
+      ctx.fillStyle = '#dcedf2';
+      ctx.fillRect(66, 58, 82, 70);
+      ctx.fillRect(158, 58, 82, 70);
+      ctx.fillRect(66, 138, 82, 70);
+      ctx.fillRect(158, 138, 82, 70);
+
+      // Chalkboard banner top right
+      roundRect(600, 26, 330, 62, 14, '#064e3b', '#d8b463', 2.5);
+      ctx.fillStyle = '#d8b463';
+      ctx.font = 'bold 13px Tajawal';
+      ctx.textAlign = 'center';
+      ctx.fillText('نشاط (1:1:1) · الكتاب المدرسي ص 6–7', 765, 49);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 17px Tajawal';
+      ctx.fillText('نصنع بكرة بسيطة لرفع العلبة المعدنية', 765, 74);
+
+      // Classroom table beam across top
+      const tableY = 128;
+      roundRect(270, tableY, 440, 28, 6, '#a97444', '#5c391b', 3);
+      roundRect(270, tableY, 440, 8, 3, '#c8925e', null);
+
+      const leftHookX = 400;
+      const rightHookX = 560;
+      const canBottomY = 405;
+      const canTopY = 230;
+      const shakeX = (game.s2Pulling && game.s2Mode === 0) ? Math.sin(game.time * 42) * 3.5 : 0;
+      const canY = canBottomY + (canTopY - canBottomY) * game.s2Height;
+
+      // Green target line
+      ctx.setLineDash([7, 7]);
+      ctx.strokeStyle = '#16715b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(295, canTopY);
+      ctx.lineTo(680, canTopY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      roundRect(292, canTopY - 26, 102, 22, 11, '#16715b', null);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px Tajawal';
+      ctx.fillText('خط الهدف ✓', 343, canTopY - 11);
+
+      // Step 1: S-shaped paper clips taped to table
+      if (game.s2Asm.hooks) {
+        [leftHookX, rightHookX].forEach((hx, idx) => {
+          // Tape piece
+          roundRect(hx - 20, tableY + 2, 40, 14, 3, 'rgba(216,180,99,0.75)', '#9b7422', 1.5);
+          // S-hook wire
+          ctx.strokeStyle = idx === 0 ? '#16715b' : '#b42318';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(hx, tableY + 16);
+          ctx.bezierCurveTo(hx + 12, tableY + 28, hx - 12, tableY + 42, hx, tableY + 52);
+          ctx.stroke();
+        });
+      } else {
+        // Dashed ghost hints
+        ctx.strokeStyle = 'rgba(22,113,91,0.35)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(leftHookX - 18, tableY + 16, 36, 36);
+        ctx.strokeRect(rightHookX - 18, tableY + 16, 36, 36);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#566579';
+        ctx.font = 'bold 14px Tajawal';
+        ctx.fillText('ثبّت المشابك (S) هنا', 480, tableY + 74);
+      }
+
+      // Draw rope behind pulleys when assembled
+      const showRope = game.s2Asm.rope;
+      const mode = game.s2Mode;
+      if (showRope) {
+        ctx.strokeStyle = '#d4a63d';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const pullExtra = game.s2Height * PULLEY_MODES[mode].ropeMult * 120;
+        const handleX = 655;
+        const handleY = Math.min(450, 215 + pullExtra);
+
+        if (mode === 0) {
+          // Direct lift (no pulley)
+          ctx.beginPath();
+          ctx.moveTo(480 + shakeX, canY - 22);
+          ctx.lineTo(480 + shakeX, canY - 76);
+          ctx.stroke();
+          // Handle icon above can
+          roundRect(450 + shakeX, canY - 90, 60, 24, 12, '#b42318', '#fff', 2);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 11px Tajawal';
+          ctx.fillText('شد مباشر', 480 + shakeX, canY - 74);
+        } else if (mode === 1) {
+          // 1 fixed pulley at rightHookX
+          ctx.beginPath();
+          ctx.moveTo(rightHookX - 20, canY - 22);
+          ctx.lineTo(rightHookX - 20, tableY + 66);
+          ctx.arc(rightHookX, tableY + 66, 20, Math.PI, 0, false);
+          ctx.lineTo(handleX, handleY);
+          ctx.stroke();
+          // Golden handle
+          roundRect(handleX - 18, handleY - 8, 36, 24, 10, '#d8b463', '#8a611c', 2.5);
+        } else {
+          // 2 pulleys (Activity 1:1:1! Moving pulley on can + fixed pulley on table)
+          const moveY = canY - 40;
+          ctx.beginPath();
+          ctx.moveTo(leftHookX, tableY + 50);
+          ctx.lineTo(leftHookX - 20, moveY);
+          ctx.arc(leftHookX, moveY, 20, Math.PI, 0, true);
+          ctx.lineTo(rightHookX - 20, tableY + 66);
+          ctx.arc(rightHookX, tableY + 66, 20, Math.PI, 0, false);
+          ctx.lineTo(handleX, handleY);
+          ctx.stroke();
+          roundRect(handleX - 18, handleY - 8, 36, 24, 10, '#d8b463', '#8a611c', 2.5);
+        }
+      }
+
+      // Step 2: Pulleys
+      if (game.s2Asm.pulleys) {
+        if (mode === 2 || !showRope) {
+          const moveY = showRope ? canY - 40 : tableY + 74;
+          drawPulleyWheel(leftHookX, moveY, 22, game.s2PulleyAngle);
+          drawPulleyWheel(rightHookX, tableY + 66, 22, -game.s2PulleyAngle);
+        } else if (mode === 1) {
+          drawPulleyWheel(rightHookX, tableY + 66, 22, -game.s2PulleyAngle);
+        }
+      }
+
+      // Metal food can (Weight)
+      const canX = showRope ? (mode === 2 ? leftHookX : mode === 1 ? rightHookX - 20 : 480) + shakeX : 480;
+      const canDrawY = showRope ? canY : 405;
+      roundRect(canX - 28, canDrawY - 12, 56, 68, 8, '#cfd9d5', '#526861', 3);
+      roundRect(canX - 28, canDrawY + 4, 56, 36, 0, '#16715b', '#064e3b', 1.5);
+      // Lid & rim
+      roundRect(canX - 30, canDrawY - 16, 60, 8, 4, '#eef3f1', '#526861', 2);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px Tajawal';
+      ctx.textAlign = 'center';
+      ctx.fillText('ثقل', canX, canDrawY + 21);
+      ctx.fillStyle = '#d8b463';
+      ctx.font = 'bold 11px Tajawal';
+      ctx.fillText('علبة معدنية', canX, canDrawY + 35);
+
+      // Force badge indicator
+      roundRect(740, 225, 185, 86, 16, '#fff', '#dfe6e2', 2);
+      ctx.fillStyle = '#566579';
+      ctx.font = 'bold 13px Tajawal';
+      ctx.fillText('الجهد المطلوب الآن', 832, 250);
+      const eff = PULLEY_MODES[mode].effortPct;
+      ctx.fillStyle = eff >= 90 ? '#b42318' : eff > 60 ? '#b4690e' : '#157347';
+      ctx.font = 'bold 34px Tajawal';
+      ctx.fillText(`${eff}%`, 832, 290);
+    }
+
+    /* =====================================================================
+       STAGE 3 RENDER: Combined Machine («لا تخترع العجل!»)
+       ===================================================================== */
+    function drawStage3() {
+      drawSkyAndClouds();
+      const groundY = 412;
+
+      // Ground
+      ctx.fillStyle = '#c4a26b';
+      ctx.fillRect(0, groundY, VIRTUAL_W, VIRTUAL_H - groundY);
+      ctx.fillStyle = '#e0c796';
+      ctx.fillRect(0, groundY, VIRTUAL_W, 8);
+
+      // Tower on the LEFT with golden delivery platform
+      roundRect(58, 128, 195, 284, 8, '#073f34', '#053228', 3);
+      roundRect(50, 114, 211, 20, 4, '#064e3b', '#d8b463', 2.5);
+      // Golden delivery arch
+      roundRect(88, 148, 128, 92, 12, '#fbf4e4', '#d8b463', 4);
+      ctx.fillStyle = '#064e3b';
+      ctx.font = 'bold 15px Tajawal';
+      ctx.textAlign = 'center';
+      ctx.fillText('بوابة التسليم', 152, 180);
+      ctx.font = 'bold 13px Tajawal';
+      ctx.fillStyle = '#8a611c';
+      ctx.fillText('★ الهدف النهائي', 152, 205);
+
+      // Crane beam extending from tower
+      roundRect(220, 116, 175, 22, 6, '#9c6b3f', '#573618', 3);
+
+      // Bell switch on ground at dock (x=370)
+      const bellX = 370;
+      const bellGlow = game.s3BellRing > 0 ? 12 : 0;
+      ctx.beginPath();
+      ctx.arc(bellX, groundY - 14, 15 + bellGlow * 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = game.s3BellRing > 0 ? '#ffe082' : '#d8b463';
+      ctx.fill();
+      ctx.strokeStyle = '#8a611c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Draw Pulley Rope & Lifting Cargo Box
+      const ropeX = 335;
+      const cargoStartY = groundY - 46;
+      const cargoEndY = 205;
+      const cargoY = cargoStartY + (cargoEndY - cargoStartY) * game.s3LiftProg;
+
+      ctx.strokeStyle = '#d4a63d';
+      ctx.lineWidth = 5;
+      if (game.s3Pulley >= 1) {
+        ctx.beginPath();
+        ctx.moveTo(ropeX, 152);
+        ctx.lineTo(ropeX, cargoY);
+        ctx.stroke();
+      }
+      if (game.s3Pulley === 2) {
+        ctx.beginPath();
+        ctx.moveTo(ropeX - 24, 138);
+        ctx.lineTo(ropeX - 24, cargoY - 22);
+        ctx.stroke();
+        drawPulleyWheel(ropeX - 12, cargoY - 22, 16, -game.s3LiftProg * 8);
+      }
+      if (game.s3Pulley >= 1) {
+        drawPulleyWheel(ropeX, 152, 20, game.s3LiftProg * 9);
+      } else {
+        // Weak dashed line showing no pulley
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(180,35,24,0.5)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(ropeX, 138);
+        ctx.lineTo(ropeX, cargoY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Lifted cargo appears once bell rings
+      if (game.s3Phase === 'lift' || game.s3Phase === 'win') {
+        const slideX = game.s3Phase === 'win' ? Math.max(152, ropeX - 183) : ropeX;
+        roundRect(slideX - 28, cargoY - 12, 56, 44, 6, '#d8b463', '#8a611c', 3);
+        ctx.fillStyle = '#1e2d28';
+        ctx.font = 'bold 12px Tajawal';
+        ctx.fillText('حِمْل', slideX, cargoY + 15);
+      }
+
+      // Cart moving right -> dock (820 -> 395)
+      const cartX = 820 + (395 - 820) * game.s3CartProg;
+      const wObj = WHEEL_TYPES[game.s3Wheel];
+      const shakeY = game.s3Phase === 'cart' ? Math.sin(game.s3CartRot * 4) * wObj.bumpAmp * 0.55 : 0;
+      drawCart(cartX, groundY, game.s3Wheel, -game.s3CartRot, shakeY);
+    }
+
+    /* =====================================================================
+       MAIN SIMULATION LOOP (60fps smooth delta-time)
+       ===================================================================== */
+    let lastTs = performance.now();
+    function tick(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      game.time += dt;
+
+      // Update Stage 1
+      if (game.stage === 1 && game.s1Running) {
+        const w = WHEEL_TYPES[game.s1Wheel];
+        const distUnits = 620;
+        game.s1Prog += (w.speed * dt) / distUnits;
+        game.s1Rot += (w.speed * dt) / 28;
+        const cartX = 815 + (195 - 815) * Math.min(1, game.s1Prog);
+        if (w.id === 'sled') spawnDust(cartX + 20, 396, '#e07a3d', 2, 70);
+        else spawnDust(cartX + 44, 396, '#d8bc82', 1, 55);
+        if (w.id === 'square') {
+          game.s1BumpTimer += dt;
+          if (game.s1BumpTimer > 0.25) { game.s1BumpTimer = 0; SFX.bump(); }
+        }
+        const mDist = document.getElementById('m-dist');
+        const mBar = document.getElementById('m-dist-bar');
+        const showPct = Math.round(Math.min(w.maxDist, game.s1Prog) * 100);
+        if (mDist) mDist.textContent = showPct + '%';
+        if (mBar) mBar.style.width = showPct + '%';
+
+        if (game.s1Prog >= w.maxDist) {
+          game.s1Prog = w.maxDist;
+          game.s1Running = false;
+          game.s1Done = true;
+          renderDeck();
+          if (w.maxDist >= 1) {
+            openWinModal(
+              's1', w.stars,
+              w.stars === 3 ? 'رائع جدًا! 3 نجوم كاملة!' : 'وصلت إلى بوابة المدينة!',
+              w.stars === 3
+                ? 'العجل الخشبي الخفيف بمحور أوصلك بسرعة وسلاسة بأقل احتكاك!'
+                : 'نجحت بالعجل الحجري الدائري، لكن يمكنك الفوز بالنجوم الثلاث إذا جرّبت العجل الخشبي الخفيف!',
+              '<b>حقيقة من الكتاب المدرسي:</b> بدأ اختراع الدولاب (العجل) في بلاد ما بين النهرين نحو <b>3500 قبل الميلاد</b>، وتطور من الحجر إلى العجل الخشبي الحديث.'
+            );
+          } else {
+            SFX.fail();
+            setTip(`توقّفت العربة عند ${Math.round(w.maxDist * 100)}% بسبب الاحتكاك العالي! اختر <b>عجلًا دائريًا</b> وجرّب مرة أخرى.`);
+          }
+        }
+      }
+
+      // Update Stage 2
+      if (game.stage === 2 && game.s2Asm.rope) {
+        const pm = PULLEY_MODES[game.s2Mode];
+        if (game.s2Pulling && game.s2Height < 1) {
+          game.s2Height = Math.min(1, game.s2Height + (pm.speed * dt) / 280);
+          game.s2PulleyAngle += dt * (pm.speed / 20);
+          game.s2RatchetTimer += dt;
+          if (game.s2RatchetTimer > 0.14) { game.s2RatchetTimer = 0; SFX.ratchet(); }
+          const ml = document.getElementById('m-lift');
+          const mlb = document.getElementById('m-lift-bar');
+          const mr = document.getElementById('m-rope');
+          const mrb = document.getElementById('m-rope-bar');
+          const pct = Math.round(game.s2Height * 100);
+          if (ml) ml.textContent = pct + '%';
+          if (mlb) mlb.style.width = pct + '%';
+          if (mr) mr.textContent = (game.s2Height * pm.ropeMult * 0.9).toFixed(1) + ' م';
+          if (mrb) mrb.style.width = Math.min(100, game.s2Height * pm.ropeMult * 50) + '%';
+
+          if (game.s2Height >= 1) {
+            game.s2Pulling = false;
+            openWinModal(
+              's2', pm.stars,
+              pm.stars === 3 ? 'بطل نشاط (1:1:1)!' : 'رفعت العلبة المعدنية بنجاح!',
+              pm.stars === 3
+                ? 'باستخدام نظام البكرتين رفعت العلبة المعدنية بسهولة كبيرة وبنصف الجهد تقريبًا!'
+                : 'وصلت العلبة، لكن جرّب نظام البكرتين (1:1:1) لتشاهد كيف ينخفض الجهد إلى النصف!',
+              '<b>الاستنتاج العلمي:</b> نظام البكرات يسهّل رفع الأحمال الثقيلة ويقلّل الجهد المبذول، وهو تمامًا ما يثبته نشاط <b>(1:1:1)</b> في الكتاب المدرسي ص 6–7.'
+            );
+          }
+        }
+      }
+
+      // Update Stage 3
+      if (game.stage === 3) {
+        if (game.s3BellRing > 0) game.s3BellRing = Math.max(0, game.s3BellRing - dt);
+        if (game.s3Phase === 'cart') {
+          const w = WHEEL_TYPES[game.s3Wheel];
+          game.s3CartProg += (w.speed * dt) / 425;
+          game.s3CartRot += (w.speed * dt) / 28;
+          if (game.s3CartProg >= w.maxDist && w.maxDist < 1) {
+            game.s3Phase = 'stuck';
+            SFX.fail();
+            setTip('توقفت العربة قبل الجرس! اختر <b>عجلًا دائريًا</b> (حجري أو خشبي) لتصل إلى رافعة البكرات.');
+            renderDeck();
+          } else if (game.s3CartProg >= 1) {
+            game.s3CartProg = 1;
+            game.s3BellRing = 0.6;
+            SFX.bell();
+            if (game.s3Pulley === 0) {
+              game.s3Phase = 'stuck';
+              SFX.fail();
+              setTip('وصلت العربة للجرس، لكن <b>بدون بكرات</b> لا تستطيع الرافعة حمل الصندوق! أضف نظام البكرات.');
+              renderDeck();
+            } else {
+              game.s3Phase = 'lift';
+              setTip('رنّ الجرس الذهبي! بدأت رافعة البكرات برفع الحِمل نحو بوابة التسليم...');
+            }
+          }
+        } else if (game.s3Phase === 'lift') {
+          const pm = PULLEY_MODES[game.s3Pulley];
+          game.s3LiftProg += (pm.speed * dt) / 185;
+          if (game.s3LiftProg >= 1) {
+            game.s3LiftProg = 1;
+            game.s3Phase = 'win';
+            const stars = (game.s3Wheel === 'wood' && game.s3Pulley === 2) ? 3 : 2;
+            openWinModal(
+              's3', stars,
+              stars === 3 ? 'مبروك! أتقنت الآلة المركّبة!' : 'عملت الآلة المركّبة بنجاح!',
+              stars === 3
+                ? 'جمعت بين العجل الخشبي الخفيف ونظام البكرتين فحصلت على أعلى كفاءة و3 نجوم!'
+                : 'نجحت المهمة! جرّب العجل الخشبي الخفيف مع نظام البكرتين لتحقيق 3 نجوم كاملة.',
+              '<b>فكرة الوحدة (نفكر بالتكنولوجيا):</b> نبني على نتائج من سبقونا («لا تخترع العجل!») ونجمع الأنظمة البسيطة مثل العجلة والبكرة لصنع <b>أجهزة مركّبة</b> تسهّل حياتنا.',
+              false
+            );
+          }
+        }
+      }
+
+      // Update particles & confetti
+      game.particles.forEach(p => {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+        p.alpha = Math.max(0, p.life / p.maxLife);
+      });
+      game.particles = game.particles.filter(p => p.life > 0);
+      game.confetti.forEach(c => {
+        c.vy += 420 * dt; c.x += c.vx * dt; c.y += c.vy * dt;
+        c.rot += c.vrot * dt; c.life -= dt;
+      });
+      game.confetti = game.confetti.filter(c => c.life > 0);
+
+      // Render scaled to virtual coordinates
+      ctx.save();
+      const sx = canvas.width / VIRTUAL_W;
+      const sy = canvas.height / VIRTUAL_H;
+      const scale = Math.min(sx, sy);
+      const tx = (canvas.width - VIRTUAL_W * scale) / 2;
+      const ty = (canvas.height - VIRTUAL_H * scale) / 2;
+      ctx.fillStyle = game.stage === 2 ? '#e7f0eb' : '#e6f0e8';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.translate(tx, ty);
+      ctx.scale(scale, scale);
+
+      if (game.stage === 1) drawStage1();
+      else if (game.stage === 2) drawStage2();
+      else drawStage3();
+
+      // Draw particles
+      game.particles.forEach(p => {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Draw confetti
+      game.confetti.forEach(c => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      });
+
+      ctx.restore();
+      requestAnimationFrame(tick);
+    }
+
+    updateStarsUI();
+    renderDeck();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
